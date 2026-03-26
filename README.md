@@ -20,58 +20,71 @@ A secure, internal web application designed for managing sensitive credentials a
 
 ## **📋 Installation & Setup**
 
-### **1\. Clone the Repository**
+### **1. Clone the Repository**
 
-Bash
-
-git clone \<https://github.com/leo202514/cooltechaccess\>  
-cd cool-tech-credential-manager
+bash
+git clone \<https://github.com/leo202514/cooltechaccess\>
+cd cooltechaccess
 
 ### **2\. Backend Setup**
 
-Navigate to the server directory and install dependencies:
+Navigate to the server directory, install dependencies, and create your `.env` file.
 
 Bash
-
 npm install
 
-Create a .env file in the root directory and add your credentials:
-
-Code snippet
+**Required .env content:**
 
 MONGO_URI=mongodb://127.0.0.1:27017/cooltech_creds  
 JWT_SECRET=your_super_secret_key_here  
 PORT=5000
 
-### **3\. Frontend Setup**
+### **3\. Seed the Database**
+
+Run the seed script to populate OUs, Divisions, and the default users:
+
+Bash
+node seed.js
+
+### **4\. Frontend Setup**
 
 Navigate to the client directory and install dependencies:
 
 Bash
-
 npm install
 
-### **4\. Run the Application**
+### **5\. Run the Application**
 
-Start the backend server:
+Start the backend and frontend:
 
 Bash
 
-\# In the server directory  
+# In server directory
+
 node server.js
 
-Start the frontend development server:
+# In client directory
 
-Bash
-
-\# In the client directory  
 npm run dev
+
+## **🧪 Default Accounts**
+
+### **Account A: Normal User**
+
+- **Username:** `user_test`
+- **Password:** `User123!`
+- **Expected Behavior:** This user is restricted to **News Management (IT)** and **Software Reviews (Finances)**. They should only see these two cards on their dashboard and cannot access the User Management portal.
+
+### **Account B: Administrator**
+
+- **Username:** `admin_test`
+- **Password:** `Admin123!`
+- **Expected Behavior:** This user has full visibility of all OUs and Divisions. They have access to the **"View Management"** button in the navbar, where they can search for `user_test` and modify their division access or role.
 
 ## **🔐 Security Best Practices**
 
-- **Never** commit the .env file to version control. It is included in the .gitignore to prevent leaking the JWT_SECRET or database URI.
+- **Never** commit the .env file to version control. It is included in the .gitignore.
 - The JWT_SECRET should be a long, random string in production environments.
-- Use git rm \--cached .env if the environment file was accidentally tracked previously.
 
 ## **📂 Project Structure**
 
